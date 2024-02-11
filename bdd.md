@@ -1,4 +1,4 @@
-# 1. Création de la base de données
+# Création de la base de données
 Dans cette section, nous détaillerons la structure de la base de données utilisée par votre API. Cela inclura la création des différentes tables, leurs relations, ainsi que les types de données utilisés. Nous pourrons également discuter des choix de conception et des bonnes pratiques en matière de modélisation de données.
 
 ## Diagramme
