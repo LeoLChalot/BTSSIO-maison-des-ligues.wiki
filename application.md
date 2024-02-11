@@ -115,25 +115,28 @@ const App = () => {
       <div className="App">
         {/* Utilisation de Suspense pour gérer le chargement asynchrone des composants */}
         <Suspense fallback={<LoaderPage />}>
-          {/* Définition des routes de l'application */}
           <Routes>
             <Route path="/" element={<Accueil />} />
             <Route path="/boutique" element={<Boutique />} />
             <Route path="/article/:id" element={<ArticleDetail />} />
-            
-            {/* Routes conditionnelles en fonction de l'état de connexion */}
-            { !isLoggedIn && <Route path="/connexion" element={<Connexion />} /> }
-            { !isLoggedIn && <Route path="/inscription" element={<Inscription />} /> }
-            { isLoggedIn && <Route path="/profil/:pseudo" element={<Profil />} /> }
-            { isLoggedIn && <Route path="/panier/:pseudo" element={<PagePanier />} /> }
-            { isLoggedIn && isAdmin && <Route path="/dashboard" element={<Dashboard />} /> }
-
-            {/* Routes pour les erreurs d'authentification */}
+            {!isLoggedIn && (
+              <>
+                <Route path="/connexion" element={<Connexion />} />
+                <Route path="/inscription" element={<Inscription />} />
+              </>
+            )}
+            {isLoggedIn && (
+              <>
+                <Route path="/profil/:pseudo" element={<Profil />} />
+                <Route path="/panier/:pseudo" element={<PagePanier />} />
+              </>
+            )}
+            {isLoggedIn && isAdmin && (
+              <Route path="/dashboard" element={<Dashboard />} />
+            )}
             <Route path="/notyou" element={<ErreurAuth />} />
-            <Route path="/unauthorized" element={<ErreurNonAdmin />} />
-
-            {/* Route par défaut en cas de page non trouvée */}
             <Route path="*" element={<Erreur404 />} />
+            <Route path="/unauthorized" element={<ErreurNonAdmin />} />
           </Routes>
         </Suspense>
       </div>
