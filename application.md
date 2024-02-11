@@ -297,3 +297,69 @@ import { useAuth } from '../../hooks/useAuth'
 ```
 
 Les imports comprennent les dépendances nécessaires pour le composant, telles que React, les hooks (`useState`, `useNavigate`, `useAuth`), des composants, des utilitaires, et des styles.
+
+#### 2. Composant
+```jsx
+const FormConnexion = () => {
+  const [login, setLogin] = useState('')
+  const [password, setPassword] = useState('')
+  const [showPassord, setShowPassword] = useState(false)
+  const { isLoggedIn, isAdmin, pseudo, updateState } = useAuth()
+  const navigate = useNavigate()
+```
+
+- Le composant `FormConnexion` est une fonction composant qui utilise le hook `useState` pour gérer l'état des champs de saisie (`login`, `password`) et l'affichage du mot de passe (`showPassword`).
+- Il utilise également les hooks personnalisés `useAuth` et `useNavigate` pour gérer l'authentification de l'utilisateur et la navigation.
+
+#### 3. Fonction `handleFormData()`
+```jsx
+const handleFormData = async (e) => {
+  e.preventDefault()
+
+  try {
+    const res = await axios.post(`http://localhost:3000/m2l/user/connexion`, {
+      login: login,
+      mot_de_passe: password,
+    })
+
+    if (res.data.success === true) {
+      Cookies.set('jwt_token', res.data.infos.utilisateur.jwt_token, {
+        expires: 1,
+        secure: true,
+      })
+      let token = Cookies.get('jwt_token')
+      updateState(token)
+      navigate(`/profil/${res.data.infos.utilisateur.pseudo}`)
+    } else {
+      toast.error('Login ou mot de passe invalide')
+    }
+  } catch (err) {
+    throw err
+  }
+}
+```
+
+`handleFormData` est une fonction qui est appelée lors de la soumission du formulaire de connexion. Elle envoie une requête POST au serveur avec les informations de connexion (`login` et `password`). 
+
+Si l'authentification réussit, elle stocke le jeton JWT dans un cookie, met à jour l'état d'authentification de l'utilisateur et le redirige vers sa page de profil. 
+
+Sinon, elle affiche une erreur avec `toast.error`.
+
+#### 4. Rendu
+```jsx
+return (
+  <>
+    <h1>Connexion</h1>
+    <div className="form">
+      <form id="formulaire-inscription" onSubmit={(e) => handleFormData(e)}>
+        {/* Champs de saisie pour le login et le mot de passe */}
+        {/* Bouton de soumission */}
+        {/* Icône pour afficher ou masquer le mot de passe */}
+      </form>
+    </div>
+  </>
+)
+```
+
+- Le rendu JSX comprend un formulaire de connexion avec des champs de saisie pour le login et le mot de passe, un bouton de soumission et une icône pour afficher ou masquer le mot de passe.
+- Le composant `ToastContainer` est utilisé pour afficher les notifications de connexion.
