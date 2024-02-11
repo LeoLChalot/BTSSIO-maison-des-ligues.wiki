@@ -231,33 +231,33 @@ Cette fonction récupère toutes les catégories disponibles dans la boutique.
 */
 
 exports.getCategoryById = async (req, res) => {
-	let connexion;
-	try {
-		connexion = await ConnexionDAO.connect();
-		const findById = {id_categorie: req.query.id};
-		const categorieDAO = new CategorieDAO();
-		const result = await categorieDAO.find(connexion, findById);
-		if (result[0].length === 0) {
-			res.status(404).json({
-				success: false,
-				message: 'Categorie non trouvé',
-			});
-			return;
-		}
-		res.status(200).json({
-			success: true,
-			message: result[0].length > 1 ? 'Liste des categories':'Infos catégorie',
-			infos: result[0],
-		});
-		return;
-	} catch (error) {
-		console.error('Error connecting shop:', error);
-		throw error;
-	} finally {
-		if (connexion) {
-			ConnexionDAO.disconnect(connexion);
-		}
-	}
+   let connexion;
+   try {
+      connexion = await ConnexionDAO.connect();
+      const findById = {id_categorie: req.query.id};
+      const categorieDAO = new CategorieDAO();
+      const result = await categorieDAO.find(connexion, findById);
+      if (result[0].length === 0) {
+         res.status(404).json({
+       	    success: false,
+	    message: 'Categorie non trouvé',
+	 });
+         return;
+      }
+      res.status(200).json({
+         success: true,
+	 message: result[0].length > 1 ? 'Liste des categories':'Infos catégorie',
+ 	 infos: result[0],
+      });
+      return;
+   } catch (error) {
+      console.error('Error connecting shop:', error);
+      throw error;
+   } finally {
+      if (connexion) {
+         ConnexionDAO.disconnect(connexion);
+      }
+   }
 };
 ```
 Cette fonction récupère une catégorie spécifique en fonction de son identifiant.
@@ -276,34 +276,33 @@ Cette fonction récupère une catégorie spécifique en fonction de son identifi
 * @return {Promise<void>} - Une promesse qui contient le résultat.
 */
 exports.getCategoryByName = async (req, res) => {
-	let connexion;
-	try {
-		connexion = await ConnexionDAO.connect();
-		const findByNom  = {nom: req.query.nom};
-		const categorieDAO = new CategorieDAO();
-		const result = await categorieDAO.find(connexion, findByNom);
-		console.log(result);
-		if (result[0].length ===  0) {
-			res.status(404).json({
-			success: false,
-			message: 'Categorie non trouvé',
-			});
-		return;
-		}
-		res.status(200).json({
-			success: true,
-			message: result[0].length > 1 ? 'Liste des categories':'Infos catégorie',
-			infos: result[0],
-		});
-		return;
-	} catch (error) {
-		console.error('Error connecting shop:', error);
-		throw  error;
-	} finally {
-		if (connexion) {
-			ConnexionDAO.disconnect(connexion);
-		}
-	}
+   let connexion;
+   try {
+      connexion = await ConnexionDAO.connect();
+      const findByNom  = {nom: req.query.nom};
+      const categorieDAO = new CategorieDAO();
+      const result = await categorieDAO.find(connexion, findByNom);
+      if (result[0].length ===  0) {
+         res.status(404).json({
+            success: false,
+	    message: 'Categorie non trouvé',
+	 });
+	 return;
+      }
+      res.status(200).json({
+         success: true,
+	 message: result[0].length > 1 ? 'Liste des categories':'Infos catégorie',
+	 infos: result[0],
+      });
+      return;
+   } catch (error) {
+      console.error('Error connecting shop:', error);
+      throw  error;
+   } finally {
+      if (connexion) {
+          ConnexionDAO.disconnect(connexion);
+      } 
+   }
 };
 ```
 Cette fonction récupère une catégorie spécifique en fonction de son nom.
@@ -322,25 +321,25 @@ Cette fonction récupère une catégorie spécifique en fonction de son nom.
 * @return {Promise<void>} - Une promesse qui contient le résultat.
 */
 exports.getAllArticles = async (req, res) => {
-	let connexion;
-	try {
-		connexion = await ConnexionDAO.connect();
-		const articleDAO = new ArticleDAO();
-		const result = await articleDAO.find_all(connexion);
-		res.status(200).json({
-			success: true,
-			message: 'Liste des articles',
-			infos: result[0],
-		});
-		return;
-	} catch (error) {
-		console.error('Error connecting shop:', error);
-		throw  error;
-	} finally {
-		if (connexion) {
-			ConnexionDAO.disconnect(connexion);
-		}
-	}
+   let connexion;
+   try {
+      connexion = await ConnexionDAO.connect();
+      const articleDAO = new ArticleDAO();
+      const result = await articleDAO.find_all(connexion);
+      res.status(200).json({
+         success: true,
+         message: 'Liste des articles',
+         infos: result[0],
+      });
+      return;
+   } catch (error) { 
+      console.error('Error connecting shop:', error);
+      throw  error;
+   } finally {
+      if (connexion) {
+         ConnexionDAO.disconnect(connexion);
+      }
+   }
 };
 ```
 Cette fonction récupère tous les articles disponibles dans la boutique.
@@ -359,33 +358,33 @@ Cette fonction récupère tous les articles disponibles dans la boutique.
 * @return {Promise<void>} - Une promesse qui contient le résultat.
 */
 exports.getArticleById = async (req, res) => {
-	let connexion;
-	try {
-		connexion = await ConnexionDAO.connect();
-		const articleDAO = new ArticleDAO();
-		const findByIdArticle = {id_article: req.query.id_article};
-		const  result = await articleDAO.find(connexion,findByIdArticle);
-		if (result[0].length ===  0) {
-			res.status(404).json({
-				success: false,
-				message: 'Article non trouvé',
-			});
-			return;
-		}
-		res.status(200).json({
-			success: true,
-			message: result[0].length > 1 ? 'Liste des articles':'Infos article',
-			infos:  result[0],
-		});
-		return;
-	} catch (error) {
-		console.error('Error connecting shop:', error);
-		throw  error;
-	} finally {
-		if (connexion) {
-			ConnexionDAO.disconnect(connexion);
-		}
-	}
+   let connexion;
+   try {
+      connexion = await ConnexionDAO.connect(); 
+      const articleDAO = new ArticleDAO();
+      const findByIdArticle = {id_article: req.query.id_article};
+      const  result = await articleDAO.find(connexion,findByIdArticle);
+      if (result[0].length ===  0) {
+         res.status(404).json({
+	    success: false,
+	    message: 'Article non trouvé',
+	  );
+         return;
+      }
+      res.status(200).json({
+          success: true,
+	  message: result[0].length > 1 ? 'Liste des articles':'Infos article',
+	  infos:  result[0],
+      });
+      return;
+   } catch (error) {
+      console.error('Error connecting shop:', error);
+      throw  error;
+   } finally {
+      if (connexion) {
+         ConnexionDAO.disconnect(connexion);
+      }
+   }
 };
 ```
 Cette fonction récupère un article spécifique en fonction de son identifiant.
@@ -404,33 +403,33 @@ Cette fonction récupère un article spécifique en fonction de son identifiant.
 * @return {Promise<void>} - Une promesse qui contient le résultat.
 */
 exports.getArticleByName = async (req, res) => {
-	let connexion;
-	try {
-		connexion = await ConnexionDAO.connect();
-		const articleDAO = new ArticleDAO();
-		const findByNom ={nom: req.query.nom};
-		result = await articleDAO.find(connexion, findByNom);
-		if (result[0].length === 0) {
-			res.status(404).json({
-				success: false,
-				message: 'Article non trouvé',
-			});
-			return;
-		}
-		res.status(200).json({
-			success: true,
-			message: result[0].length > 1 ? 'Liste des articles':'Infos article',
-			infos: result[0],
-		});
-		return;
-	} catch (error) {
-		console.error('Error connecting shop:', error);
-		throw  error;
-	} finally {
-		if (connexion) {
-			ConnexionDAO.disconnect(connexion);
-		}
-	}
+   let connexion;
+   try {
+      connexion = await ConnexionDAO.connect();
+      const articleDAO = new ArticleDAO();
+      const findByNom ={nom: req.query.nom};
+      result = await articleDAO.find(connexion, findByNom);
+      if (result[0].length === 0) {
+         res.status(404).json({
+	    success: false,
+	    message: 'Article non trouvé',
+	 });
+         return;
+      }
+      res.status(200).json({
+      success: true,
+         message: result[0].length > 1 ? 'Liste des articles':'Infos article',
+         infos: result[0],
+      });
+      return;
+   } catch (error) {
+      console.error('Error connecting shop:', error);
+      throw  error; 
+   } finally {
+      if (connexion) {
+	  ConnexionDAO.disconnect(connexion);
+      }
+   }
 };
 ```
 Cette fonction récupère un article spécifique en fonction de son nom.
@@ -449,34 +448,34 @@ Cette fonction récupère un article spécifique en fonction de son nom.
 * @returns {Promise<void>} Une promesse qui contient la liste des articles.
 */
 exports.getArticlesByIdCategory = async (req, res) => {
-	let connexion;
-	try {
-		connexion = await ConnexionDAO.connect();
-		const articleDAO = new ArticleDAO();
-		const findByIdCategorie = {categorie_id: req.query.id_categorie};
-		const result = await articleDAO.find(connexion, findByIdCategorie);
-		if (result[0].length === 0) {
-			console.log({ res: result[0].length });
-			res.status(400).json({
-				success: false,
-				message: 'Article non trouvé',
-			});
-			return;
-		}
-		res.status(200).json({
-			success: true,
-			message: result[0].length > 1 ? 'Liste des articles':'Infos article',
-			infos:  result[0],
-		});
-		return;
-	} catch (error) {
-		console.error('Error connecting shop:', error);
-		throw  error;
-	} finally {
-		if (connexion) {
-			ConnexionDAO.disconnect(connexion);
-		}
-	}
+   let connexion;
+   try {
+      connexion = await ConnexionDAO.connect();
+      const articleDAO = new ArticleDAO();
+      const findByIdCategorie = {categorie_id: req.query.id_categorie};
+      const result = await articleDAO.find(connexion, findByIdCategorie);
+      if (result[0].length === 0) {
+         console.log({ res: result[0].length });
+	 res.status(400).json({
+ 	    success: false,
+	    message: 'Article non trouvé',
+          });
+	  return;
+      }
+      res.status(200).json({
+          success: true,
+	  message: result[0].length > 1 ? 'Liste des articles':'Infos article',
+	  infos:  result[0],
+      });
+      return;
+   } catch (error) {
+      console.error('Error connecting shop:', error);
+      throw  error;
+   } finally {
+      if (connexion) {
+         ConnexionDAO.disconnect(connexion);
+      }
+   }
 };
 ```
 Cette fonction récupère tous les articles d'une catégorie spécifique en fonction de son identifiant.
@@ -495,26 +494,26 @@ C'est pour cela que j'utiliserai l'objet de connexion suivant.
 ```js
 require('dotenv').config();
 class ConnexionDAO {
-	static pool;
-	static createPool() { ... }
-	static async connect() { ... }
-	static disconnect(connection) { ... }
+   static pool;
+   static createPool() { ... }
+   static async connect() { ... }
+   static disconnect(connection) { ... }
 }
 module.exports  =  ConnexionDAO;
 ```
 #### 1. `createPool()`
 ```js
 static createPool() {
-	if (!this.pool) {
-		this.pool = mysql.createPool({
-			host: process.env.DB_HOST,
-			database: process.env.DB_NAME,
-			user: process.env.DB_USER,
-			password: process.env.DB_PASS,
-			connectionLimit: 20,
-		});
-	}
-	return  this.pool;
+   if (!this.pool) {
+      this.pool = mysql.createPool({
+         host: process.env.DB_HOST,
+         database: process.env.DB_NAME,
+         user: process.env.DB_USER,
+         password: process.env.DB_PASS,
+         connectionLimit: 20,
+      });
+   }
+   return  this.pool;
 }
 ```
 -   Cette méthode crée un pool de connexions à la base de données si celui-ci n'existe pas déjà.
@@ -525,9 +524,9 @@ static createPool() {
 #### 2. `connect()`
 ```js
 static async connect() {
-	const pool = this.createPool();
-	const connection = await pool.getConnection();
-	return connection;
+   const pool = this.createPool();
+   const connection = await pool.getConnection();
+   return connection;
 }
 ```
 -   Cette méthode établit une connexion à la base de données en récupérant une connexion à partir du pool de connexions.
@@ -538,9 +537,9 @@ static async connect() {
 #### 3. `disconnect(connection)`
 ```js
 static disconnect(connection) {
-	if (connection) {
-		connection.release();
-	}
+   if (connection) {
+       connection.release();
+   }
 }
 ```
 -   Cette méthode libère une connexion à la base de données une fois que celle-ci n'est plus utilisée.
@@ -568,33 +567,32 @@ Avant toute chose, j'ai pensé une ***classe Mère*** DAOModels qui contiendrait
 */
 
 class  DAOModel {
-	constructor() {}
-	
-	async  find_all(connexion) { ... }
-	async  find(connexion, object) { ... }
-	async  create(connexion, object) { ... }
-	async  update(connexion, object) { ... }
-	async  delete(connexion, object) { ... } 
-	async  deleteAll(connexion) { ... }
+   constructor() {}
+   async  find_all(connexion) { ... }
+   async  find(connexion, object) { ... }
+   async  create(connexion, object) { ... }
+   async  update(connexion, object) { ... }
+   async  delete(connexion, object) { ... } 
+   async  deleteAll(connexion) { ... }
 }
 
-module.exports  =  DAOModel;
+module.exports = DAOModel;
 ```
 #### 1. `find_all(connexion)`
 ```js
 async find_all(connexion) {
-	try {
-		const query = `
-			SELECT *
-			FROM ${this.table}
-			ORDER BY nom
-		`;
-		const rows = await connexion.query(query);
-		return  rows;
-	} catch (error) {
-		console.error('Error fetching articles:', error);
-		throw  error;
-	}
+   try {
+      const query = `
+         SELECT *
+         FROM ${this.table}
+         ORDER BY nom
+      `;
+      const rows = await connexion.query(query);
+      return  rows;
+   } catch (error) {
+      console.error('Error fetching articles:', error);
+      throw  error;
+   }
 }
 ```
 -   Cette méthode récupère toutes les lignes de la table associée au modèle.
@@ -605,38 +603,38 @@ async find_all(connexion) {
 #### 2. `find(connexion, object)`
 ```js
 async find(connexion, object) {
-	const columns = Object.keys(object);
-	const values = Object.values(object);
-	try {
-		let query = '';
-		if (columns.length > 1  &&  values.length  >  1) {
-			query = `
-				SELECT * 
-				FROM ${this.table} 
-				WHERE 
-			`;
-			for (let i = 0; i < columns.length - 1; i++) {
-				if (i < columns.length - 2) {
-					query += `${columns[i]} = ?, `;
-				} else {
-					query += `AND ${columns[i]} = ? `;
-				}
-			}
-		} else {
-			query = `
-				SELECT * 
-				FROM ${this.table} 
-				WHERE ${columns[0]} = ?
-			`;
-		}
-		const result = await connexion.query(query, values);
-		return result;
-	} catch (error) {
-		console.error('Error deleting article:', error);
-		throw  error;
-	}
+   const columns = Object.keys(object);
+   const values = Object.values(object);
+   try {
+      let query = '';
+      if (columns.length > 1  &&  values.length  >  1) {
+         query = `
+	    SELECT * 
+	    FROM ${this.table} 
+	    WHERE 
+         `;
+	 for (let i = 0; i < columns.length - 1; i++) {
+    	    if (i < columns.length - 2) {
+	       query += `${columns[i]} = ?, `;
+	    } else {
+               query += `AND ${columns[i]} = ? `;
+	    }
+         }
+      } else {
+         query = `
+            SELECT * 
+	    FROM ${this.table} 
+	    WHERE ${columns[0]} = ?
+         `;
+      }
+      const result = await connexion.query(query, values);
+      return result;
+   } catch (error) {
+      console.error('Error deleting article:', error);
+      throw  error;
+   }
 }
-```
+``` 
 -   Cette méthode récupère les lignes de la table correspondant à un critère de recherche spécifié dans l'objet.
 -   Elle prend en paramètre l'objet de connexion à la base de données et un objet contenant les colonnes et les valeurs de recherche.
 -   Elle exécute une requête SQL SELECT avec une clause WHERE pour filtrer les résultats en fonction des valeurs spécifiées dans l'objet.
@@ -645,33 +643,32 @@ async find(connexion, object) {
 #### 3. `create(connexion, object)`
 ```js
 async create(connexion, object) {
-	try {
-		const columns = Object.keys(object);
-		const values = Object.values(object);  
-		let query = `
-			INSERT INTO ${this.table} (
-		`;
-		for (let i = 0; i < columns.length; i++) {
-			if (i < columns.length - 1) {
-				query += `${columns[i]}, `;
-			} else {
-				query += `${columns[i]}) VALUES(`;
-			}
-		}
-		for (let i = 0; i < values.length; i++) {
-			if (i < values.length - 1) {
-				query += `?, `;
-			} else {
-				query += `?)`;
-			}
-		}
-		const result = await connexion.query(query, values);
-		console.log(result);
-		return  result;
-	} catch (error) {
-		console.error('Error adding article:', error);
-		throw  error;
-	}
+   try {
+      const columns = Object.keys(object);
+      const values = Object.values(object);  
+      let query = `
+	 INSERT INTO ${this.table} (
+      `;
+      for (let i = 0; i < columns.length; i++) {		
+         if (i < columns.length - 1) {
+	    query += `${columns[i]}, `;
+	 } else {
+	    query += `${columns[i]}) VALUES(`;
+	 }
+      }
+      for (let i = 0; i < values.length; i++) {
+         if (i < values.length - 1) {
+	    query += `?, `;
+	 } else {
+	    query += `?)`;
+	 }
+      }
+      const result = await connexion.query(query, values);
+      return  result;
+   } catch (error) {
+      console.error('Error adding article:', error);
+      throw  error;
+   }
 }
 ```
 -   Cette méthode ajoute un nouvel enregistrement dans la table.
@@ -682,27 +679,27 @@ async create(connexion, object) {
 ### 4. `update(connexion, object)`
 ```js
 async update(connexion, object) {
-	try {
-		const columns = Object.keys(object);
-		const values = Object.values(object);
-		let query = `
-			UPDATE ${this.table} 
-			SET `
-		;
-		for (let i = 0; i < columns.length - 1; i++) {
-			if (i < columns.length - 2) {
-				query += `${columns[i]} = ?, `;
-			} else {
-				query += `${columns[i]} = ? `;
-			}
-		}
-		query += `WHERE id_article = ?`;  
-		const  result = await  connexion.query(query, values);
-		return  result;
-	} catch (error) {
-		console.error('Error updating article:', error);
-		throw  error;
-	}
+   try {
+      const columns = Object.keys(object);
+      const values = Object.values(object);
+      let query = `
+         UPDATE ${this.table} 
+         SET `
+      ;
+      for (let i = 0; i < columns.length - 1; i++) {
+         if (i < columns.length - 2) {
+	    query += `${columns[i]} = ?, `;
+	 } else {
+	    query += `${columns[i]} = ? `;
+	 }
+      }
+      query += `WHERE id_article = ?`;  
+      const  result = await  connexion.query(query, values);
+      return  result;
+   } catch (error) {
+      console.error('Error updating article:', error);
+      throw  error;
+   }
 }
 ```
 -   Cette méthode met à jour un enregistrement dans la table.
@@ -712,37 +709,37 @@ async update(connexion, object) {
 
 #### 5. `delete(connexion, object)`
 ```js
-async delete(connexion, object)
-	try {
-		const columns = Object.keys(object);
-		const values = Object.values(object);
-		let query = '';
-		if (columns.length > 1 && values.length > 1) {
-			query = `
-				DELETE FROM ${this.table} 
-				WHERE 
-			`;
-			for (let i = 0; i < columns.length; i++) {
-				if (i < columns.length - 2) {
-					query += `${columns[i]} = ?, `;
-				} else if (i === columns.length - 2) {
-					query += `${columns[i]} = ? `;
-				} else {
-					query += `AND ${columns[i]} = ? LIMIT 1`;
-				}
-			}
-		} else {
-			query = `
-				DELETE FROM ${this.table} 
-				WHERE ${columns} = ?
-			`;
-		}
-		const result = await connexion.query(query, values);
-		return result;
-	} catch (error) {
-		console.error('Error deleting article:', error);
-		throw error;
-	}
+async delete(connexion, object) 
+   try {
+      const columns = Object.keys(object);
+      const values = Object.values(object);
+      let query = '';
+      if (columns.length > 1 && values.length > 1) {
+         query = `
+	    DELETE FROM ${this.table} 
+	    WHERE 
+	 `;
+         for (let i = 0; i < columns.length; i++) {
+	    if (i < columns.length - 2) {
+               query += `${columns[i]} = ?, `;
+	    } else if (i === columns.length - 2) {
+	       query += `${columns[i]} = ? `;
+            } else {
+	       query += `AND ${columns[i]} = ? LIMIT 1`;
+	    }
+         }
+      } else {
+         query = `
+            DELETE FROM ${this.table} 
+	    WHERE ${columns} = ?
+	 `;
+      }
+      const result = await connexion.query(query, values);
+      return result;
+   } catch (error) {
+      console.error('Error deleting article:', error);
+      throw error;
+   }
 }
 ```
 -   Cette méthode supprime un enregistrement de la table en fonction d'un critère de recherche spécifié dans l'objet.
@@ -753,16 +750,16 @@ async delete(connexion, object)
 #### 6. `deleteAll(connexion)`
 ```js
 async deleteAll(connexion) {
-	try {
-		const query = `
-			DELETE FROM ${this.table}
-		`;
-		const result = await connexion.query(query);
-		return result;
-	} catch (error) {
-		console.error('Error deleting article:', error);
-		throw  error;
-	}
+   try {
+      const query = `
+         DELETE FROM ${this.table}
+      `;
+      const result = await connexion.query(query);
+      return result;
+   } catch (error) {
+      console.error('Error deleting article:', error);
+      throw  error;
+   }
 }
 ```
 -   Cette méthode supprime tous les enregistrements de la table.
@@ -774,45 +771,45 @@ async deleteAll(connexion) {
 En utilisant la ***classe Mère*** DAOModel, nous pouvons maintenant utiliser cet héritage pour chacun des modèles d'accès aux données de la façon suivante.
 ```js
 class CategorieDAO extends DAOModel {
-	constructor() {
-		super();
-		this.table = 'categories';
-	}
+   constructor() {
+   super();
+   this.table = 'categories';
+   }
 }
 class ArticleDAO extends DAOModel {
-	constructor() {
-		super();
-		this.table = 'articles';
-	}
+   constructor() {
+   super();
+   this.table = 'articles';
+   }
 }
 class PanierDAO extends DAOModel {
-	constructor() {
-		super();
-		this.table = 'panier';
-	}
+   constructor() {
+   super();
+   this.table = 'panier';
+   }
 }
-class UtilisateurDAO extends DAOModel {
-	constructor() {
-		super();
-		this.table = 'utilisateurs';
-	}
+class UtilisateurDAO  extends DAOModel {
+   constructor() {
+   super();
+   this.table = 'utilisateurs';
+   }
 }
 class CommandeDAO extends DAOModel {
-	constructor() {
-		super();
-		this.table = 'commandes';
-	}
+   constructor() {
+   super();
+   this.table = 'commandes';
+   }
 }
 class PanierProduitDAO extends DAOModel {
-	constructor() {
-		super();
-		this.table = 'panier_produits';
-	}
+   constructor() {
+   super();
+   this.table = 'panier_produits';
+   }
 }
 class CommandeProduitDAO extends DAOModel {
-	constructor() {
-		super();
-		this.table = 'detail_commande';
-	}
+   constructor() {
+   super();
+   this.table = 'detail_commande';
+   }
 }
 ```
