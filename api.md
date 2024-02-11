@@ -676,7 +676,7 @@ async create(connexion, object) {
 -   Elle exécute une requête SQL INSERT pour insérer les valeurs spécifiées dans l'objet dans la table.
 -   Elle renvoie un objet représentant le résultat de l'opération d'insertion.
 
-### 4. `update(connexion, object)`
+#### 4. `update(connexion, object)`
 ```js
 async update(connexion, object) {
    try {
