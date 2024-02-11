@@ -5,8 +5,8 @@ En outre, MySQL est reconnu pour ses performances élevées, sa capacité à gé
 
 Dans cette section, nous détaillerons la structure de la base de données utilisée par votre API. Cela inclura la création des différentes tables, leurs relations, ainsi que les types de données utilisés. Nous pourrons également discuter des choix de conception et des bonnes pratiques en matière de modélisation de données.
 
-## Diagramme
-# Diagramme entité relation
+# Diagramme
+## Diagramme entité relation
 
 ```mermaid
 classDiagram
@@ -70,7 +70,7 @@ classDiagram
     Panier -- PanierProduits : contient
     Articles -- PanierProduits : ajouté dans
 ```
-
+# Code source
 ### Table Articles
 ```sql
 -- Structure de la table `articles` -- 
