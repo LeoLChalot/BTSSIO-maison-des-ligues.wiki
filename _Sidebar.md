@@ -18,3 +18,4 @@
 - [Protection des routes](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite#protection-des-routes)
 - [Hachage des mots de passe](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite#hashage-des-mots-de-passe-avec-bcrypt)
 - [Jeton d'authentification](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite#authentification-avec-json-web-token-jwt)
+- [Cookies sécurisés](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite#utilisation-de-cookies-sécurisés)
