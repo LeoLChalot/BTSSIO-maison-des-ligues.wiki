@@ -17,7 +17,7 @@ M2L souhaiterais développer un site Web type e-commerce pour la location de mat
 
 [2. API REST](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/api)
 
-[3. Site e-commerce](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/application)
+[3. L'application](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/application)
 
 [4. La sécurité de vos données](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite)
 
