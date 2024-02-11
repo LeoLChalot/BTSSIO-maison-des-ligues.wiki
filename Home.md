@@ -13,7 +13,7 @@ Elle assure l’offre de services et de support technique aux différentes ligue
 M2L souhaiterais développer un site Web type e-commerce pour la location de matériel sportif. 
 
 ### Plan du Wiki
-[1. La base de données](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/base_de_donnees)
+[1. La base de données](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/bdd)
 
 [2. API REST](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/api)
 
