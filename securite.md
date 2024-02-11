@@ -1,5 +1,7 @@
 ## Sécurité des données
 
+La sécurité des données revêt une importance capitale dans ce contexte pour plusieurs raisons essentielles. Tout d'abord, les utilisateurs font souvent confiance aux applications web pour protéger leurs informations personnelles, telles que les données d'identification, les informations de paiement, etc. Une faille de sécurité pourrait compromettre la confidentialité de ces données, entraînant des conséquences dommageables telles que le vol d'identité ou la fraude financière. De plus, les réglementations telles que le RGPD imposent des obligations strictes aux entreprises en matière de protection des données, avec des sanctions sévères en cas de non-respect. Enfin, la confiance des utilisateurs dans l'application est étroitement liée à sa réputation et à sa fiabilité, ce qui souligne l'importance critique de mettre en œuvre des mesures de sécurité robustes pour garantir l'intégrité et la confidentialité des données transitant par l'application.
+
 Dans le cadre de ce projet, plusieurs mesures de sécurité ont été mises en place pour garantir l'intégrité des données transitant sur le site.
 
 ### Protection des routes
