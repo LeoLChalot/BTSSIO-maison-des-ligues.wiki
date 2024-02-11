@@ -163,3 +163,115 @@ export default App
 - Gestion des erreurs d'authentification : Définition de routes spéciales pour gérer les erreurs d'authentification, telles que l'accès non autorisé ou les tentatives d'accès à des ressources protégées.
 
 - Pied de page : Définition d'un composant de pied de page vide pour le moment, qui peut être rempli avec du contenu personnalisé selon les besoins.
+
+## Gestion de l'inscription et de la connexion
+### Inscription
+Le composant du formulaire d'inscription est organisé de la façon suivante.
+#### 1. Imports
+```jsx
+import React, { useState } from 'react'
+import bcrypt from 'bcryptjs'
+import axios from 'axios'
+import { useNavigate } from 'react-router-dom'
+import './FormInscription.css'
+```
+Importe les modules nécessaires : React, useState pour gérer les états, bcryptjs pour le hashage du mot de passe, axios pour les requêtes HTTP, useNavigate pour la navigation, et le fichier CSS pour les styles du formulaire.
+
+#### 2. Composant `FormInscription()
+```jsx
+const FormInscription = () => {
+  // Déclaration des états avec useState
+  const [prenom, setPrenom] = useState('')
+  const [nom, setNom] = useState('')
+  const [pseudo, setPseudo] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [passwordCheck, setPasswordCheck] = useState('')
+  const [showPassord, setShowPassword] = useState(false)
+  const navigate = useNavigate()
+  
+  { ... }
+
+}
+```
+Initialisation des états pour permettre la manipulation des données du formulaire, le contrôle de l'affichage du mot de passe et la navigation.
+
+#### 3. Fonction `showPasswordToggle()`
+```jsx
+const showPassordToggle = () => {
+  setShowPassword(!showPassord)
+}
+```
+Fonction pour basculer l'affichage du mot de passe entre visible et caché.
+
+#### 4. Fonction `handleFormData()`
+```jsx
+async function handleFormData(e) {
+  e.preventDefault()
+  // Hashage du mot de passe avec bcrypt
+  let passwordHash = await bcrypt.hash(passwordCheck, 10)
+  
+  // Création de l'objet utilisateur
+  const user = {
+    prenom: prenom,
+    nom: nom,
+    pseudo: pseudo,
+    email: email,
+    passwordHash: passwordHash,
+  }
+
+  try {
+    // Requête POST pour l'inscription de l'utilisateur
+    const inscription = await axios.post(
+      `http://localhost:3000/m2l/user/inscription`,
+      user
+    )
+
+    // Redirection vers la page de connexion si l'inscription est réussie
+    if (inscription.status === 200) {
+      navigate('/connexion')
+    }
+  } catch (err) {
+    throw err
+  }
+}
+```
+Fonction pour gérer la soumission du formulaire :
+- Empêche le comportement par défaut du formulaire avec `e.preventDefault()`.
+- Hashage du mot de passe avec `bcrypt.hash()`.
+- Crée un objet utilisateur avec les données du formulaire.
+- Effectue une requête **POST** à l'**API** d'inscription.
+- Redirige vers la page de connexion si l'inscription est réussie.
+___
+<img src="chemin_vers_votre_image" alt="description_de_l'image" width="300" height="200">
+![image](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/assets/77191750/df95194b-a894-4442-b6ab-e3e38660199f)
+Les champs du formulaire sont soumis à leur propre RegEx. Ainsi, nous détaillerons l'expression régulière correspondant au champ du mot de passe de la façon suivante.
+
+```jsx
+/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{12,})/
+```
+Cette RegEx vérifie si le mot de passe contient au moins :
+- Une lettre minuscule ((?=.*[a-z])).
+- Une lettre majuscule ((?=.*[A-Z])).
+- Un chiffre ((?=.*[0-9])).
+- Un caractère spécial parmi !@#$%^&*() ((?=.*[!@#\$%\^&\*])).
+- Au moins 12 caractères au total ((?=.{12,})).
+___
+#### 5. Rendu JSX
+```jsx
+return (
+  <>
+    {/* Formulaire d'inscription */}
+    <h1>Inscription</h1>
+    <div className="form">
+      <form id="formulaire-inscription" onSubmit={(e) => handleFormData(e)}>
+        {/* ... Contenu du formulaire ... */}
+      </form>
+    </div>
+  </>
+)
+```
+Rendu du composant :
+- Affiche le titre "Inscription".
+- Affiche le formulaire avec les champs et les boutons appropriés.
+- Appelle `handleFormData()` lors de la soumission du formulaire.
