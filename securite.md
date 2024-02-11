@@ -19,8 +19,8 @@ Les routes sensibles de l'application sont protégées en utilisant le module `r
    )}
    {isLoggedIn && (
    <>
-       <Route path="/profil/:pseudo" element={<Profil />} />
-       <Route path="/panier/:pseudo" element={<PagePanier />} />
+      <Route path="/profil/:pseudo" element={<Profil />} />
+      <Route path="/panier/:pseudo" element={<PagePanier />} />
    </>
    )}
    {isLoggedIn && isAdmin && (
@@ -36,9 +36,87 @@ Les routes sensibles de l'application sont protégées en utilisant le module `r
 
 Les mots de passe des utilisateurs sont sécurisés en utilisant le module bcrypt pour les hacher avant de les stocker dans la base de données. Le hachage des mots de passe ajoute une couche de sécurité supplémentaire en rendant les données originales illisibles, même en cas de compromission de la base de données.
 
+Le mot de passe est haché côté client pour évité de l'envoyer en *clair* jusqu'au serveur, de cette façon, les attaques dites de **man-in-the-middle** sont évitées dans ce contexte.
+
+```jsx
+setPrenom(e.target['prenom'].value)
+setNom(e.target['nom'].value)
+setPseudo(e.target['pseudo'].value)
+setEmail(e.target['email'].value)
+setPasswordCheck(e.target['password-check'].value)
+let passwordHash = await bcrypt.hash(passwordCheck, 10)
+
+const user = {
+   prenom: prenom,
+   nom: nom,
+   pseudo: pseudo,
+   email: email,
+   passwordHash: passwordHash,
+}
+
+try {
+   const inscription = await axios.post(
+      `http://localhost:3000/m2l/user/inscription`,
+   {
+      prenom: user.prenom,
+      nom: user.nom,
+      pseudo: user.pseudo,
+      email: user.email,
+      mot_de_passe: user.passwordHash,
+   }
+) catch (err) {
+   console.error(err)
+}
+```
+
 ### Authentification avec JSON Web Token (JWT)
 
 L'authentification des utilisateurs est gérée à l'aide de JSON Web Token (JWT). Lorsqu'un utilisateur se connecte avec succès, un JWT est généré côté serveur et renvoyé au client. Ce token est ensuite inclus dans les en-têtes des requêtes ultérieures pour authentifier l'utilisateur. Les tokens JWT sont signés avec une clé secrète et peuvent également être configurés avec une expiration, ce qui renforce la sécurité en limitant leur durée de validité.
+
+```jsx
+// Création du token côté server
+const jwt_token = jwt.sign(
+   {
+      email: utilisateur.email,
+      pseudo: utilisateur.pseudo,
+      role: utilisateur.isAdmin,
+      panier: panier[0][0].id_panier,
+   },
+   process.env.SECRET_KEY,
+   {
+      expiresIn: '1h',
+   }
+);
+
+res.status(200).json({
+   success: true,
+   message: 'Utilisateur connecté',
+   infos: {
+      utilisateur: {
+         pseudo: utilisateur.pseudo,
+         jwt_token: jwt_token,
+       },
+   },
+});
+```
+```jsx
+// Récupération du token côté client
+const res = await axios.post(`http://localhost:3000/m2l/user/connexion`, {
+   login: login,
+   mot_de_passe: password,
+})
+
+if (res.data.success === true) {
+   console.log(res.data.infos)
+   Cookies.set('jwt_token', res.data.infos.utilisateur.jwt_token, {
+      expires: 1,
+      secure: true,
+   })
+let token = Cookies.get('jwt_token')
+updateState(token)
+navigate(`/profil/${res.data.infos.utilisateur.pseudo}`)
+      }
+```
 
 ### Utilisation de cookies sécurisés
 
