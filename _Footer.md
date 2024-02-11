@@ -1,5 +1,5 @@
 <div align="center">
-    <img src="chemin/vers/logo.png" alt="Logo de l'association" width="100px">
+    <img src="https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/blob/main/app/public/Logo_M2L.png" alt="Logo de l'association" width="100px">
 </div>
 
 <div align="center">
