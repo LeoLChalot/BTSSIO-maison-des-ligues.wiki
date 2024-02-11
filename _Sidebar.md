@@ -5,7 +5,7 @@
    - [server.js](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/api#serverjs)  
    - [Les Routes](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/api#les-routes)
    - [Les Controlleurs](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/api#les-controllers)
-   - [L'approche DAO](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/api#les-controllers)
+   - [L'approche DAO](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/api#data-access-object-dao)
 ## [3. L'application](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/application)
 - [Technologies utilisées](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/application#utilisation-de-react-et-approche-orientée-objets)
 - [Décryptage de Main et App](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/application#décryptage-des-fichiers-de-lapplication)
