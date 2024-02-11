@@ -15,3 +15,4 @@
 - [Gestion inscription/connexion](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/application#gestion-de-linscription-et-de-la-connexion)
 ## [4. La sécurité de vos données](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite)
 - [La sécurité, un enjeux critique](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite#sécurité-des-données)
+- [Protection des routes](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite#protection-des-routes)
