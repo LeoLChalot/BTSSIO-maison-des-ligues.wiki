@@ -243,7 +243,7 @@ Fonction pour gérer la soumission du formulaire :
 - Effectue une requête **POST** à l'**API** d'inscription.
 - Redirige vers la page de connexion si l'inscription est réussie.
 ___
-<img src="https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/app/public/assets/logo_attention.png" alt="logo attention" width="24">
+<img src="https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/blob/main/app/public/logo_attention.png" alt="logo attention" width="24">
 Les champs du formulaire sont soumis à leur propre RegEx. Ainsi, nous détaillerons l'expression régulière correspondant au champ du mot de passe de la façon suivante.
 
 ```jsx
