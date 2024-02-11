@@ -1,4 +1,4 @@
-# 2. Création de l'API avec Node.js et Express
+# Création de l'API avec Node.js et Express
 
 Cette partie explique en détail la mise en place de l'API avec Node.js et Express. Nous couvrirons l'utilisation des middlewares pour la gestion des requêtes HTTP, la création des controllers pour la logique métier, l'utilisation des modèles DAO pour interagir avec la base de données, et enfin la définition des routes pour exposer les fonctionnalités de l'API.
 
