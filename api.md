@@ -7,6 +7,8 @@ Express est un framework minimaliste et flexible pour Node.js, offrant une gesti
 
 Cette partie explique en détail la mise en place de l'API avec Node.js et Express. Nous couvrirons l'utilisation des middlewares pour la gestion des requêtes HTTP, la création des controllers pour la logique métier, l'utilisation des modèles DAO pour interagir avec la base de données, et enfin la définition des routes pour exposer les fonctionnalités de l'API.
 
+# Composition de l'API
+
 ## Server.js
 Ce fichier sert de point d'entrée à l'API. Voici comment il est construit.
 
