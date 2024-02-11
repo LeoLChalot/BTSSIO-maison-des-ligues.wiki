@@ -1,6 +1,7 @@
 ## [1. La base de données](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/bdd)
 ## [2. API REST](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/api)
 ## [3. L'application](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/application)
+- [Technologies utilisées](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/application#utilisation-de-react-et-approche-orientée-objets)
 - [Décryptage](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/application#décryptage-des-fichiers-de-lapplication)
 - [Gestion inscription/connexion](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/application#gestion-de-linscription-et-de-la-connexion)
 
