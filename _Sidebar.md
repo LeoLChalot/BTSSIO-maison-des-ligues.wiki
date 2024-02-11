@@ -16,4 +16,5 @@
 ## [4. La sécurité de vos données](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite)
 - [La sécurité, un enjeux critique](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite#sécurité-des-données)
 - [Protection des routes](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite#protection-des-routes)
+- [Jeton d'authentification](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite#authentification-avec-json-web-token-jwt)
 - [Hachage des mots de passe](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite#hashage-des-mots-de-passe-avec-bcrypt)
