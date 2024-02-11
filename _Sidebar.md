@@ -13,7 +13,7 @@
 - [Technologies utilisées](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/application#utilisation-de-react-et-approche-orientée-objets)
 - [Décryptage de Main et App](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/application#décryptage-des-fichiers-de-lapplication)
 - [Gestion inscription/connexion](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/application#gestion-de-linscription-et-de-la-connexion)
-- [Approche orientée objets](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/application#programmation-oriente-objet)
+- [L'approche POO](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/application#lapproche-poo)
 ## [4. La sécurité de vos données](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite)
 - [La sécurité, un enjeux critique](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite#sécurité-des-données)
 - [Protection des routes](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite#protection-des-routes)
