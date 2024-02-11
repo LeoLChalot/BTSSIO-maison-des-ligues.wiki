@@ -168,8 +168,11 @@ export default App
 - Pied de page : Définition d'un composant de pied de page vide pour le moment, qui peut être rempli avec du contenu personnalisé selon les besoins.
 
 ## Gestion de l'inscription et de la connexion
+
 ### Inscription
+
 Le composant du formulaire d'inscription est organisé de la façon suivante.
+
 #### 1. Imports
 ```jsx
 import React, { useState } from 'react'
@@ -277,3 +280,20 @@ Rendu du composant :
 - Affiche le titre "Inscription".
 - Affiche le formulaire avec les champs et les boutons appropriés.
 - Appelle `handleFormData()` lors de la soumission du formulaire.
+
+### Connexion
+
+Le composant du formulaire de connexion est organisé de la façon suivante.
+
+#### 1. Imports
+```jsx
+import React, { useState } from 'react'
+import axios from 'axios'
+import Cookies from 'js-cookie'
+import { isValidToken } from '../../utils/isValidToken'
+import './FormConnexion.css'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../../hooks/useAuth'
+```
+
+Les imports comprennent les dépendances nécessaires pour le composant, telles que React, les hooks (`useState`, `useNavigate`, `useAuth`), des composants, des utilitaires, et des styles.
