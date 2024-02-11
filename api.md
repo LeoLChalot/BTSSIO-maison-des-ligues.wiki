@@ -193,26 +193,25 @@ Dans cette section, nous aborderons la création de votre application web avec R
 */
 
 exports.getAllCategories = async (req, res) => {
-	let connexion;
-	try {
-		connexion = await  ConnexionDAO.connect();
-		const categorieDAO = new  CategorieDAO();
-		const result = await categorieDAO.find_all(connexion);
-		console.log(result);
-		res.status(200).json({
-			success: true,
-			message:result[0].length > 1 ? 'Liste des categories':'Infos catégorie',
-			infos: result[0],
-		});
-		return;
-	} catch (error) {
-		console.error('Error connecting shop:', error);
-		throw  error;
-	} finally {
-		if (connexion) {
-			ConnexionDAO.disconnect(connexion);
-		}
-	}
+   let connexion;
+   try {
+      connexion = await  ConnexionDAO.connect();
+      const categorieDAO = new  CategorieDAO();
+      const result = await categorieDAO.find_all(connexion);
+      console.log(result);
+      res.status(200).json({
+         success: true,		
+         message:result[0].length > 1 ? 'Liste des categories':'Infos catégorie',
+	 infos: result[0],
+      });
+      return;
+   } catch (error) {
+      console.error('Error connecting shop:', error);
+      throw  error;
+   } finally {
+      if (connexion) {
+      ConnexionDAO.disconnect(connexion);		}
+   }
 };
 ```
 Cette fonction récupère toutes les catégories disponibles dans la boutique.
