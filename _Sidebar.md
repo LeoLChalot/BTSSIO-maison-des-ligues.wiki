@@ -1,4 +1,5 @@
 ## [1. La base de données](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/bdd)
+- [Technologie utilisée](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/bdd#création-de-la-base-de-données)
 ## [2. API REST](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/api)
 - [Technologies utilisées](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/api#création-de-lapi-avec-nodejs-et-express)
 - [Composition de l'API](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/api#composition-de-lapi)
