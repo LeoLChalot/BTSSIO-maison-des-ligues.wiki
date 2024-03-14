@@ -14,7 +14,7 @@
 - [Décryptage de Main et App](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/application#décryptage-des-fichiers-de-lapplication)
 - [Gestion inscription/connexion](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/application#gestion-de-linscription-et-de-la-connexion)
 - [L'approche POO](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/application#lapproche-poo)
-## [4. La sécurité de vos données](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite)
+# [La sécurité de vos données](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite)
 - [La sécurité, un enjeux critique](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite#sécurité-des-données)
 - [Protection des routes](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite#protection-des-routes)
 - [Hachage des mots de passe](https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/wiki/securite#hashage-des-mots-de-passe-avec-bcrypt)
