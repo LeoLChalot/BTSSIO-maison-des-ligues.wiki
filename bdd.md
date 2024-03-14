@@ -1,9 +1,9 @@
 # Création de la base de données
 La décision d'utiliser MySQL comme base de données pour ce projet s'appuie sur plusieurs considérations. Tout d'abord, MySQL est l'une des bases de données relationnelles les plus largement utilisées et éprouvées dans l'industrie, offrant une fiabilité et une stabilité éprouvées. De plus, MySQL est open source, ce qui signifie qu'il est libre d'utilisation et offre une grande communauté de soutien et une abondance de ressources disponibles en ligne.
 
-En outre, MySQL est reconnu pour ses performances élevées, sa capacité à gérer de grandes quantités de données et sa compatibilité avec de nombreux systèmes d'exploitation et langages de programmation. En choisissant MySQL, nous avons donc opté pour une solution robuste, largement adoptée et bien soutenue, offrant une base solide pour le stockage et la gestion des données de notre application.
+En outre, MySQL est reconnu pour ses performances élevées, sa capacité à gérer de grandes quantités de données et sa compatibilité avec de nombreux systèmes d'exploitation et langages de programmation. En choisissant MySQL, j'ai donc opté pour une solution robuste, largement adoptée et bien soutenue, offrant une base solide pour le stockage et la gestion des données de mon application.
 
-Dans cette section, nous détaillerons la structure de la base de données utilisée par votre API. Cela inclura la création des différentes tables, leurs relations, ainsi que les types de données utilisés. Nous pourrons également discuter des choix de conception et des bonnes pratiques en matière de modélisation de données.
+Dans cette section, nous détaillerons la structure de la base de données utilisée par mon API. Cela inclura la création des différentes tables, leurs relations, ainsi que les types de données utilisés. Nous pourrons également discuter des choix de conception et des bonnes pratiques en matière de modélisation de données.
 
 # Diagramme
 ## Diagramme entité relation
