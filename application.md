@@ -1,6 +1,6 @@
 # Utilisation de React.js et Approche Orientée Objets
 
-Dans le cadre du développement de l'application Web pour le projet M2L, j'ai choisi d'utiliser React.js en combinaison avec une approche orientée objets pour garantir une structure modulaire, maintenable et extensible de notre code.
+Dans le cadre du développement de l'application Web pour le projet M2L, j'ai choisi d'utiliser React.js en combinaison avec une approche orientée objets pour garantir une structure modulaire, maintenable et extensible de mon code.
 
 ## React
 
