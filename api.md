@@ -217,7 +217,8 @@ exports.getAllCategories = async (req, res) => {
       throw  error;
    } finally {
       if (connexion) {
-      ConnexionDAO.disconnect(connexion);		}
+      ConnexionDAO.disconnect(connexion);		
+      }
    }
 };
 ```
