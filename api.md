@@ -272,7 +272,7 @@ Cette fonction récupère une catégorie spécifique en fonction de son identifi
 -   Elle utilise `ConnexionDAO` pour se connecter à la base de données.
 -   Elle utilise `CategorieDAO` pour trouver la catégorie en fonction de l'ID spécifié dans la requête.
 -   Si la catégorie est trouvée, elle renvoie une réponse JSON avec les informations de la catégorie. Sinon, elle renvoie un message d'erreur.
-- 
+
 ### 3. `getCategoryByName`
 ```js
 /**
