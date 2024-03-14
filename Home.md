@@ -1,4 +1,5 @@
 <h1 align="center">Bienvenue sur le Wiki du projet de la Maison des Ligues de Lorraine</h1>
+<p align="center">Documentation technique de la solution légère</p>
 <p align="center">
 <img src="https://github.com/LeoLChalot/BTSSIO-maison-des-ligues/blob/main/app/public/Logo_M2L.png" />
 </p>
